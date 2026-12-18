@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Pinterest connection – B Cubed Designs</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 40px 20px; color: #222; background: #fdfcf9; line-height: 1.5; }
+  h1 { font-size: 1.5rem; }
+  .code { font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 12px; word-break: break-all; }
+  button { margin-top: 12px; padding: 8px 16px; font-size: 1rem; cursor: pointer; }
+  .err { color: #a11; }
+</style>
+</head>
+<body>
+<h1>Pinterest connection</h1>
+<div id="out"><p>No approval code found on this page.</p></div>
+<p style="color:#666;font-size:0.9rem;margin-top:2rem">This page is part of the B Cubed Designs Pin Scheduler. It only shows the code Pinterest returns after you click "Allow"; nothing is sent or stored. <a href="/privacy.html">Privacy policy</a></p>
+<script>
+(function () {
+  var p = new URLSearchParams(window.location.search);
+  var out = document.getElementById('out');
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  if (p.get('error')) {
+    out.innerHTML = '<p class="err">Pinterest did not give access: ' + esc(p.get('error')) + (p.get('error_description') ? ' – ' + esc(p.get('error_description')) : '') + '</p>';
+    return;
+  }
+  var code = p.get('code');
+  if (!code) return;
+  out.innerHTML = '<p>Pinterest approved access. Copy this code into the setup script:</p>' +
+    '<div class="code" id="code">' + esc(code) + '</div>' +
+    (p.get('state') ? '<p style="color:#666">Check: ' + esc(p.get('state')) + '</p>' : '') +
+    '<button id="copy">Copy code</button>';
+  document.getElementById('copy').onclick = function () {
+    navigator.clipboard.writeText(code).then(function () { document.getElementById('copy').textContent = 'Copied'; });
+  };
+  history.replaceState(null, '', window.location.pathname);
+})();
+</script>
+</body>
+</html>
